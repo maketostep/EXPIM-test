@@ -36,8 +36,8 @@ a { color: inherit; }
 .sidebar nav a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 7px; color: var(--muted); text-decoration: none; font-weight: 550; }
 .sidebar nav a:hover { background: #e1ebe6; color: #164e3e; }
 .sidebar nav a[aria-current='page'] { background: #dceae3; color: #164e3e; box-shadow: inset 3px 0 var(--accent); }
-.local { margin-top: auto; padding: 10px 8px 0; border-top: 1px solid #d5e0da; color: var(--muted); font-size: 11px; white-space: nowrap; }
-.local i, .top-status i { background: #278667; width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+.sidebar-credit { margin-top: auto; padding: 10px 8px 0; border-top: 1px solid #d5e0da; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+.top-status i { background: #278667; width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 5px; }
 main { min-width: 0; max-width: 1720px; width: 100%; margin-inline: auto; padding: 18px clamp(16px, 2.2vw, 36px) 25px; }
 .topline { display: flex; justify-content: space-between; gap: 12px; align-items: center; color: var(--muted); font-size: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
 .topline b { margin-inline: 5px; color: #6a7b73; }
@@ -136,6 +136,7 @@ tbody th { font-weight: 650; }
 .empty { padding: 16px 15px; color: var(--muted); background: #f7faf8; border-top: 1px solid var(--border); }
 footer { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12px; }
 .site-foot, .journal-page, .catalog-page, .stock-page { margin-top: 16px; }
+.footer-credit { display: none; }
 .row-actions { display: flex; justify-content: flex-end; gap: 6px; }
 .danger-text { color: var(--negative); }
 .button.danger { background: #9c2a38; border-color: #9c2a38; color: white; }
@@ -187,7 +188,8 @@ footer { display: flex; justify-content: space-between; gap: 8px; color: var(--m
   .shell { display: block; }
   .sidebar { position: static; height: auto; padding: 11px 14px; border-right: 0; border-bottom: 1px solid var(--border); flex-direction: row; justify-content: space-between; align-items: center; gap: 5px; }
   .brand { padding: 0; gap: 6px; }
-  .brand small, .sidebar .overline, .sidebar .local { display: none; }
+  .brand small, .sidebar .overline, .sidebar-credit, .footer-title { display: none; }
+  .footer-credit { display: inline; overflow-wrap: anywhere; }
   .brand b { font-size: 16px; }
   .brand-mark { width: 28px; height: 28px; }
   .brand-mark .icon { width: 16px; height: 16px; }

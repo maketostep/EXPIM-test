@@ -9,6 +9,7 @@ import { request } from './format';
 import { Empty, Icon, PageHead } from './ui';
 
 const sections = [['/', 'grid', 'Обзор'], ['/operations', 'list', 'Операции'], ['/stock', 'stock', 'Остатки'], ['/products', 'tag', 'Товары']];
+const projectCredit = 'Тестовое задание martunmkrtchyan.ru';
 
 function PeriodForm({ filters, apply }) {
   const [draft, setDraft] = useState(filters);
@@ -95,13 +96,13 @@ function Layout() {
     <nav aria-label="Разделы"><span className="overline">Управление</span>
       {sections.map(([path, icon, title]) => <NavLink key={path} to={target(path)} end><Icon name={icon} />{title}</NavLink>)}
     </nav>
-    <span className="local"><i /> Локальный прототип</span>
+    <span className="sidebar-credit">{projectCredit}</span>
   </aside><main>
     <div className="topline"><span>Управление <b>/</b> <strong>{activePage}</strong></span><span className="top-status"><i /> Демо-данные</span></div>
     {needsReport && error && <div className="notice error" role="alert">{error} <button type="button" className="button" onClick={refresh}>Повторить</button></div>}
     {notice && <p className="notice" role="status">{notice}</p>}
     <Outlet context={routes} />
-    <footer className="site-foot">EXPIM · Управленческий учёт <span>RUB · Оценка запасов FIFO</span></footer>
+    <footer className="site-foot"><span className="footer-title">EXPIM · Управленческий учёт</span><span className="footer-credit">{projectCredit}</span><span>RUB · Оценка запасов FIFO</span></footer>
     {adding && report && <OperationForm products={report.products.filter((p) => !p.archived)} marketplaces={report.marketplaces}
       initialDate={to || newest || new Date().toISOString().slice(0, 10)} close={() => setAdding(false)} saved={(kind, iso) => {
         setAdding(false);
