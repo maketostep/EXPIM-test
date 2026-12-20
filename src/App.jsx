@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, Route, Routes, useLocation, useSearchParams } from 'react-router';
 import OperationForm from './OperationForm';
 import Overview from './pages/Overview';
@@ -48,6 +48,8 @@ function Layout() {
   const [notice, setNotice] = useState('');
   const [revision, setRevision] = useState(0);
   const [adding, setAdding] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef(null);
   const activePage = sections.find(([href]) => href === pathname)?.[2] ?? 'Страница не найдена';
   const needsReport = ['/', '/operations', '/stock'].includes(pathname);
   const refresh = () => setRevision((value) => value + 1);
@@ -69,6 +71,7 @@ function Layout() {
     document.title = `${activePage} · EXPIM`;
     window.scrollTo(0, 0);
     document.querySelector('main h1')?.focus({ preventScroll: true });
+    setMenuOpen(false);
     setNotice('');
   }, [pathname, activePage]);
 
@@ -91,10 +94,19 @@ function Layout() {
     periodForm: <PeriodForm filters={{ from, to }} apply={apply} />,
   };
 
-  return <div className="shell"><aside className="sidebar">
-    <Link className="brand" to={target('/')}><span className="brand-mark"><Icon name="mark" /></span><span><b>EXPIM</b><small>Внутренний учёт</small></span></Link>
-    <nav aria-label="Разделы"><span className="overline">Управление</span>
-      {sections.map(([path, icon, title]) => <NavLink key={path} to={target(path)} end><Icon name={icon} />{title}</NavLink>)}
+  return <div className="shell"><aside className="sidebar" onKeyDown={(event) => {
+    if (event.key === 'Escape' && menuOpen) {
+      setMenuOpen(false);
+      menuButton.current?.focus();
+    }
+  }}>
+    <Link className="brand" to={target('/')} onClick={() => setMenuOpen(false)}><span className="brand-mark"><Icon name="mark" /></span><span><b>EXPIM</b><small>Внутренний учёт</small></span></Link>
+    <button className="button menu-toggle" type="button" ref={menuButton} aria-controls="main-nav" aria-expanded={menuOpen}
+      aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'} onClick={() => setMenuOpen((open) => !open)}>
+      <Icon name={menuOpen ? 'close' : 'menu'} />Меню
+    </button>
+    <nav id="main-nav" aria-label="Разделы" data-open={menuOpen}><span className="overline">Управление</span>
+      {sections.map(([path, icon, title]) => <NavLink key={path} to={target(path)} end onClick={() => setMenuOpen(false)}><Icon name={icon} />{title}</NavLink>)}
     </nav>
     <span className="sidebar-credit">{projectCredit}</span>
   </aside><main>

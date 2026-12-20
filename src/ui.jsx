@@ -11,6 +11,8 @@ export function Icon({ name }) {
     calendar: <><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></>,
     arrow: <path d="M5 12h13m-5-5 5 5-5 5"/>,
     chevron: <path d="m6 9 6 6 6-6"/>,
+    menu: <path d="M4 6h16M4 12h16M4 18h16"/>,
+    close: <path d="m6 6 12 12M18 6 6 18"/>,
     trash: <path d="M5 7h14m-12 0 1 13h8l1-13M9 7V4h6v3m-5 4v5m4-5v5"/>,
   };
   return <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icons[name]}</svg>;

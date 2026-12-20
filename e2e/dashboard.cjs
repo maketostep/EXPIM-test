@@ -74,6 +74,7 @@ test('range cannot end before its start; FIFO detail works by keyboard on mobile
   await page.getByRole('button', { name: 'Применить', exact: true }).click();
   assert.equal(await page.locator('.dashboard-label span').textContent(), 'Весь период');
   await applyDay(page, '2025-12-06');
+  await page.getByRole('button', { name: 'Открыть меню', exact: true }).click();
   await page.getByRole('link', { name: 'Операции', exact: true }).click();
   await sales(page).waitFor();
   assert.equal(await detailButtons(page).count(), 1);
@@ -84,6 +85,39 @@ test('range cannot end before its start; FIFO detail works by keyboard on mobile
   assert.match(compact(await sales(page).innerText()), /03\.12\.2025 1 × 1 000 ₽ = 1 000 ₽/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true);
 }, 390));
+
+test('mobile navigation and forms fit a 320 px viewport', () => check(async (page) => {
+  const menu = page.getByRole('button', { name: 'Открыть меню', exact: true });
+  const nav = page.getByRole('navigation', { name: 'Разделы' });
+  assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+  assert.equal(await nav.isVisible(), false);
+  await menu.click();
+  await nav.getByRole('link', { name: 'Товары', exact: true }).focus();
+  await page.keyboard.press('Escape');
+  assert.equal(await nav.isVisible(), false);
+  assert.equal(await menu.evaluate((el) => el === document.activeElement), true);
+
+  const start = () => page.getByLabel('С даты', { exact: true }).boundingBox();
+  const end = () => page.getByLabel('По дату', { exact: true }).boundingBox();
+  const narrowStart = await start();
+  assert(narrowStart.y + narrowStart.height < (await end()).y);
+  await page.getByRole('button', { name: 'Добавить операцию', exact: true }).click();
+  const dialog = page.getByRole('dialog');
+  const date = await dialog.getByLabel('Дата', { exact: true }).boundingBox();
+  const product = await dialog.getByRole('combobox', { name: 'Товар', exact: true }).boundingBox();
+  assert(date.y + date.height < product.y);
+  assert(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth));
+  await dialog.getByRole('button', { name: 'Отмена', exact: true }).click();
+  await page.setViewportSize({ width: 390, height: 900 });
+  const widerStart = await start();
+  const widerEnd = await end();
+  assert(Math.abs(widerStart.y - widerEnd.y) < 1 && widerStart.x + widerStart.width < widerEnd.x);
+  await menu.click();
+  await nav.getByRole('link', { name: 'Товары', exact: true }).click();
+  await page.waitForURL('**/products');
+  assert.equal(await nav.isVisible(), false);
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+}, 320));
 
 test('routes render independent pages and survive Back and direct reload', () => check(async (page) => {
   const nav = page.getByRole('navigation', { name: 'Разделы' });
